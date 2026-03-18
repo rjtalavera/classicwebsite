@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetroRides - Classic Cars</title>
+
+<!-- Favicon / Tab Icon -->
+<link rel="icon" type="image/jpg" href="newimages/tab.jpg">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ===== Body & Fonts ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+    color: #222;
+    scroll-behavior: smooth;
+    line-height: 1.7;
+    padding-top: 80px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background-color: #111;
+    padding: 0.8rem 2rem;
+}
+.navbar-brand {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    color: #ffd700 !important;
+}
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    font-size: 1rem;
+}
+.nav-link:hover { color: #ffd700 !important; }
+.navbar-toggler { border-color: #ffd700; }
+.navbar-toggler-icon { color: #ffd700; }
+.dropdown-menu {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    background-color: #111;
+}
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+.dropdown-item { color: #fff; }
+.dropdown-item:hover { background-color: #222; color: #ffd700; }
+
+
+
+/*.hero{
+height:90vh;
+background-image:url("images/bg.jpg");
+background-size:cover;
+background-position:center;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+} */
+
+/* Dark overlay */
+/*.hero-overlay{
+background:rgba(0,0,0,0.6);
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+} */
+
+.hero {
+  position: relative;
+  height: 90vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* VIDEO */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DARK OVERLAY */
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.6);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* REMOVE OLD OVERLAY */
+.hero::after {
+  display: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+.hero-content{
+max-width:800px;
+color:white;
+}
+
+/* Title */
+.hero-content h1{
+font-size:60px;
+font-weight:700;
+margin-bottom:20px;
+letter-spacing:2px;
+color:#FFD700;
+}
+
+/* Paragraph */
+.hero-content p{
+font-size:20px;
+line-height:1.7;
+color:#e0e0e0;
+margin-bottom:30px;
+}
+
+/* Button */
+.hero-btn{
+background:#FFD700;
+color:black;
+padding:12px 30px;
+font-size:18px;
+border-radius:30px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.hero-btn:hover{
+background:white;
+color:black;
+}
+
+/* ===== Carousel ===== */
+.carousel-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+/* ===== All Cars Grid ===== */
+.cars-section { padding: 60px 20px; }
+.car-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.car-card:hover { transform: translateY(-7px); box-shadow: 0 12px 25px rgba(0,0,0,0.25); }
+.car-card img { border-top-left-radius: 12px; border-top-right-radius: 12px; width: 100%; height: 220px; object-fit: cover; }
+.car-card-body { padding: 15px; }
+.car-card-body h5 { font-family: 'Georgia', serif; font-weight: bold; color: #111; font-size: 1.15rem; }
+
+
+
+/* ===== Modal ===== */
+.modal-img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+.modal h5 { font-family: 'Georgia', serif; font-size: 1.6rem; }
+
+/* ===== Section Titles ===== */
+.section-title {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #111;
+}
+
+/* ===== Info Sections (history & whycollect) ===== */
+.info-section {
+    padding: 60px 25px;
+    background-color: #eee;
+    border-radius: 15px;
+    margin: 30px auto;
+    text-align: center;
+    max-width: 900px;
+}
+.info-section p { font-size: 1.1rem; color: #333; }
+
+/* ===== Best Cars Section ===== */
+.best-cars ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.best-cars li {
+    background-color: #fff;
+    padding: 18px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+}
+.best-cars li:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.2); }
+
+/* ===== Alternate layout section ===== */
+.cars-alt-section {
+    padding: 60px 20px;
+    background-color: #fff;
+    border-radius: 15px;
+}
+.cars-alt-section .car-row img {
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.cars-alt-section h3 {
+    font-family: 'Georgia', serif;
+    font-size: 1.9rem;
+    color: #111;
+}
+.cars-alt-section p { font-size: 1.05rem; color: #333; }
+
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 250px;
+  }
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.95rem;
+}
+footer a { color: #ffd700; text-decoration: none; margin: 0 8px; }
+footer a:hover { color: #fff; }
+
+/* ===== Social Icons ===== */
+.social-icons a { font-size: 1.5rem; margin: 0 10px; color: #ffd700; transition: 0.3s; }
+.social-icons a:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">RetroRides</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#allCars">All Cars</a></li>
+<li class="nav-item"><a class="nav-link" href="#bestCars">Best Classic Cars</a></li>
+<li class="nav-item"><a class="nav-link" href="#legendaryCars">Legendary Cars</a></li>
+<li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+<li class="nav-item"><a class="nav-link" href="#whyCollect">Why Collect</a></li>
+ <li class="nav-item"><a class="nav-link" href="#classicCars">More Iconic Cars</a></li> <!-- NEW LINK -->
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Hero -->
+<!-- <section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>Welcome to RetroRides</h1>
+      <p>
+        Discover the beauty, history, and power of classic cars from all eras.
+        Explore legendary machines, iconic designs, and automotive craftsmanship
+        that shaped the world of cars.
+      </p>
+      <a href="#cars" class="hero-btn">Explore Cars</a>
+    </div>
+  </div>
+</section> -->
+
+<section class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="images/video.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>Welcome to RetroRides</h1>
+      <p>
+        Discover the beauty, history, and power of classic cars from all eras.
+        Explore legendary machines, iconic designs, and automotive craftsmanship
+        that shaped the world of cars.
+      </p>
+      <a href="#carCarousel" class="hero-btn">Explore Cars</a>
+    </div>
+  </div>
+</section>
+
+<!-- Carousel -->
+<div id="carCarousel" class="carousel slide container my-5" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/black.jpg" class="d-block w-100 rounded" alt="Black Classic Car">
+    </div>
+    <div class="carousel-item">
+      <img src="images/mercedesevo2.jpg" class="d-block w-100 rounded" alt="Mercedes Evo 2">
+    </div>
+    <div class="carousel-item">
+      <img src="images/acuransx.jpg" class="d-block w-100 rounded" alt="Ford 1967">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+<!-- All Cars Grid -->
+<section id="allCars" class="cars-section container">
+<h2 class="section-title">Classic Cars Collection</h2>
+<div class="row g-4">
+
+<!-- Example Car Cards -->
+<div class="col-lg-3 col-md-4 col-sm-6">
+<div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1967 Ford Mustang" data-desc="Classic American muscle car." data-img="images/fordmustang1967.webp"
+data-specs="Engine: V8 4.7L | Top Speed: 220 km/h | Country: USA">
+<img src="images/ford67.jpg" alt="Mustang">
+<div class="car-card-body"><h5>1967 Ford Mustang</h5></div>
+
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+<div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1966 Lamborghini Miura" data-desc="Italian exotic classic." data-img="images/miuralambo.jpg"
+data-specs="Engine: V12 3.9L | Top Speed: 280 km/h | Country: Italy">
+<img src="images/lambomiura.jpg" alt="Miura">
+<div class="car-card-body"><h5>1966 Lamborghini Miura</h5></div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+<div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1980 Range Rover Classic" data-desc="Original off-road luxury SUV." data-img="images/roverclassic2.jpg"
+data-specs="Engine: V8 3.5L | Top Speed: 175 km/h | Country: UK">
+<img src="images/rangerover1.webp" alt="Range Rover">
+<div class="car-card-body"><h5>1980 Range Rover Classic</h5></div>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+<div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1990 Nissan Skyline GT-R" data-desc="Legendary JDM sports car." data-img="images/nissanr32.jpg"
+data-specs="Engine: RB26DETT 2.6L | Top Speed: 250 km/h | Country: Japan">
+<img src="images/gtrr32.jpg" alt="Skyline">
+<div class="car-card-body"><h5>1990 Nissan Skyline GT-R</h5></div>
+</div>
+</div>
+
+<!-- Duplicate cards for more placeholders as needed -->
+</div>
+</section>
+
+<!-- Best Classic Cars Section -->
+<section id="bestCars" class="best-cars container my-5">
+<h2 class="section-title">Top Classic Cars in the World</h2>
+<ul>
+<li data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1961 Jaguar E-Type" data-desc="Iconic British sports car." data-img="images/jaguar.jpg"
+data-specs="Engine: 3.8L | Top Speed: 240 km/h | Country: UK">1961 Jaguar E-Type</li>
+<li data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1963 Aston Martin DB5" data-desc="Famous for James Bond movies." data-img="images/astonmartin.jpg"
+data-specs="Engine: 4.0L | Top Speed: 230 km/h | Country: UK">1963 Aston Martin DB5</li>
+<li data-bs-toggle="modal" data-bs-target="#carModal"
+data-name="1964 Ferrari 250 GTO" data-desc="Extremely rare Italian classic." data-img="images/ferrari250.jpeg"
+data-specs="Engine: V12 3.0L | Top Speed: 280 km/h | Country: Italy">1964 Ferrari 250 GTO</li>
+</ul>
+</section>
+
+<!-- Legendary Cars Section (Alternate Layout) -->
+<section id="legendaryCars" class="cars-alt-section container my-5">
+<h2 class="section-title">Legendary Classic Cars</h2>
+
+<div class="row align-items-center my-4 car-row">
+  <div class="col-md-6"><img src="images/formula1mclaren.jpg" alt="McLaren MP4/4" class="img-fluid rounded shadow"></div>
+  <div class="col-md-6">
+    <h3>1988 McLaren MP4/4</h3>
+    <p><strong>Type:</strong> Formula 1</p>
+    <p><strong>Engine:</strong> Honda V6 Turbo | <strong>Top Speed:</strong> 330 km/h | <strong>Country:</strong> UK/Japan</p>
+    <p>Driven by legends like Ayrton Senna, Alain Prost, the MP4/4 dominated 1988 F1 season.</p>
+  </div>
+</div>
+
+<div class="row align-items-center my-4 flex-md-row-reverse car-row">
+  <div class="col-md-6"><img src="images/dodgecharger1969.jpg" alt="1969 Dodge Charger" class="img-fluid rounded shadow"></div>
+  <div class="col-md-6">
+    <h3>1969 Dodge Charger</h3>
+    <p><strong>Type:</strong> American Muscle</p>
+    <p><strong>Engine:</strong> V8 7.0L | <strong>Top Speed:</strong> 240 km/h | <strong>Country:</strong> USA</p>
+    <p>Iconic muscle car known for power, design, and pop culture appearances.</p>
+  </div>
+</div>
+
+<div class="row align-items-center my-4 car-row">
+  <div class="col-md-6"><img src="images/skyliner32.jfif" alt="1990 Nissan Skyline GT-R" class="img-fluid rounded shadow"></div>
+  <div class="col-md-6">
+    <h3>1990 Nissan Skyline GT-R</h3>
+    <p><strong>Type:</strong> JDM</p>
+    <p><strong>Engine:</strong> RB26DETT 2.6L | <strong>Top Speed:</strong> 250 km/h | <strong>Country:</strong> Japan</p>
+    <p>R32 Skyline GT-R, "Godzilla," legendary in Japan and motorsports.</p>
+  </div>
+</div>
+
+<div class="row align-items-center my-4 flex-md-row-reverse car-row">
+  <div class="col-md-6"><img src="images/rangerover.webp" alt="1980 Range Rover Classic" class="img-fluid rounded shadow"></div>
+  <div class="col-md-6">
+    <h3>1980 Range Rover Classic</h3>
+    <p><strong>Type:</strong> SUV</p>
+    <p><strong>Engine:</strong> V8 3.5L | <strong>Top Speed:</strong> 175 km/h | <strong>Country:</strong> UK</p>
+    <p>Original luxury off-road SUV, design icon for decades.</p>
+  </div>
+</div>
+</section>
+
+<!-- History Section -->
+<section id="history" class="info-section container text-center">
+ <h2 class="section-title">  The History of Classic Cars  </h2>
+<p> Classic cars are automotive masterpieces, representing design, engineering, and culture from bygone eras. From the 1930s vintage vehicles to 1990s collectibles, these cars have influenced automotive trends, motorsports, and pop culture. Famous models include Jaguar E-Type, Lamborghini Miura, Ferrari 250 GTO, Ford Mustang, McLaren MP4/4, Range Rover Classic, and Nissan Skyline GT-R. Enthusiasts restore and preserve them, keeping the legacy alive and celebrating automotive craftsmanship. </p>
+</section>
+
+<!-- Why Collect Section -->
+<section id="whyCollect" class="info-section container">
+<h2 class="section-title">Why Collect Classic Cars?</h2>
+<p>Collectors pursue classic cars for numerous reasons: preserving history, appreciating aesthetics, enjoying performance, and investing in vehicles that often appreciate over time. These cars are rolling museums and symbols of cultural heritage, offering unique driving experiences and participation in automotive events.</p>
+</section>
+
+<section id="classicCars" class="cars-section container my-5">
+  <h2 class="section-title">More Iconic Classic Cars</h2>
+
+ <!-- ICONIC MODAL CARS - PYRAMID LAYOUT -->
+<div class="container mb-5">
+
+  <!-- TOP ROW - 3 cars -->
+  <div class="row g-4 justify-content-center mb-4">
+    <!-- Car 1 - Ford GT40 -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+        data-name="1966 Ford GT40"
+        data-desc="Le Mans winning race car that defeated Ferrari, one of the greatest cars ever built."
+        data-img="newimages/fordgt.jpg"
+        data-specs="Engine: V8 7.0L | Top Speed: 330 km/h | Country: USA">
+        <img src="newimages/fordgt2.jpg" alt="1966 Ford GT40">
+        <div class="car-card-body"><h5>1966 Ford GT40</h5></div>
+      </div>
+    </div>
+
+    <!-- Car 2 - Ferrari 312T -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+        data-name="1976 Ferrari 312T"
+        data-desc="Formula 1 car driven by Niki Lauda to the 1975 and 1977 World Championships."
+        data-img="newimages/niki.jpg"
+        data-specs="Engine: Flat-12 3.0L | Top Speed: 320 km/h | Country: Italy">
+        <img src="newimages/niki2.jpg" alt="1976 Ferrari 312T">
+        <div class="car-card-body"><h5>Ferrari 312T (Niki Lauda)</h5></div>
+      </div>
+    </div>
+
+    <!-- Car 3 - Ferrari F40 -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+        data-name="1987 Ferrari F40"
+        data-desc="Ferrari’s legendary supercar built for speed."
+        data-img="newimages/ferrarif40.webp"
+        data-specs="Engine: Twin Turbo V8 2.9L | Top Speed: 324 km/h | Country: Italy">
+        <img src="newimages/ferrarif40_2.jpg" alt="1987 Ferrari F40">
+        <div class="car-card-body"><h5>Ferrari F40</h5></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW - 2 cars centered -->
+  <div class="row g-4 justify-content-center">
+    <!-- Car 4 - Lincoln Continental -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+        data-name="1970 Lincoln Continental"
+        data-desc="Iconic American luxury car known for its sleek design and innovative features."
+        data-img="newimages/lincoln1970.jpg"
+        data-specs="Engine: V8 7.0L | Top Speed: 210 km/h | Country: USA">
+        <img src="newimages/lincoln2.jpg" alt="1970 Lincoln Continental">
+        <div class="car-card-body"><h5>Lincoln Continental</h5></div>
+      </div>
+    </div>
+
+    <!-- Car 5 - Mercedes-Benz CLR -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="car-card" data-bs-toggle="modal" data-bs-target="#carModal"
+        data-name="1999 Mercedes-Benz CLR"
+        data-desc="Rare Le Mans race car known for its incredible aerodynamics and racing history."
+        data-img="newimages/mercedesclr2.jpg"
+        data-specs="Engine: V8 5.0L | Top Speed: 350 km/h | Country: Germany">
+        <img src="newimages/mercedesclr.jpg" alt="1999 Mercedes-Benz CLR">
+        <div class="car-card-body"><h5>Mercedes-Benz CLR</h5></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  <!-- ===== REMAINING 10 CARS (ALTERNATE HALF-IMAGE LAYOUT) ===== -->
+  <!-- Car 4 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6"><img src="newimages/chevybelair.jfif" alt="1957 Chevrolet Bel Air" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6">
+      <h3>1957 Chevrolet Bel Air</h3>
+      <p>One of the most recognizable American classic cars.</p>
+      <p><strong>Engine:</strong> V8 4.6L | <strong>Top Speed:</strong> 180 km/h | <strong>Country:</strong> USA</p>
+    </div>
+  </div>
+
+  <!-- Car 5 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6 order-md-2"><img src="newimages/mustangboss.jpg" alt="1969 Ford Mustang Boss 429" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6 order-md-1">
+      <h3>1969 Ford Mustang Boss 429</h3>
+      <p>Rare and powerful Mustang muscle car.</p>
+      <p><strong>Engine:</strong> V8 7.0L | <strong>Top Speed:</strong> 230 km/h | <strong>Country:</strong> USA</p>
+    </div>
+  </div>
+
+  <!-- Car 6 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6"><img src="newimages/dodgechallenger1970.webp" alt="1970 Dodge Challenger R/T" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6">
+      <h3>1970 Dodge Challenger R/T</h3>
+      <p>Legendary American muscle with aggressive design.</p>
+      <p><strong>Engine:</strong> V8 7.2L | <strong>Top Speed:</strong> 240 km/h | <strong>Country:</strong> USA</p>
+    </div>
+  </div>
+
+  <!-- Car 7 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6 order-md-2"><img src="newimages/porsche911.webp" alt="1973 Porsche 911 Carrera RS" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6 order-md-1">
+      <h3>1973 Porsche 911 Carrera RS</h3>
+      <p>Lightweight racing version of the Porsche 911.</p>
+      <p><strong>Engine:</strong> Flat-6 2.7L | <strong>Top Speed:</strong> 240 km/h | <strong>Country:</strong> Germany</p>
+    </div>
+  </div>
+
+  <!-- Car 8 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6"><img src="newimages/bmwe30.jpg" alt="1985 BMW M3 E30" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6">
+      <h3>1985 BMW M3 E30</h3>
+      <p>Legendary BMW performance car from the 80s.</p>
+      <p><strong>Engine:</strong> 2.3L Inline-4 | <strong>Top Speed:</strong> 235 km/h | <strong>Country:</strong> Germany</p>
+    </div>
+  </div>
+
+  <!-- Car 9 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6 order-md-2"><img src="newimages/fordcobra.webp" alt="1962 Shelby Cobra 427" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6 order-md-1">
+      <h3>1962 Shelby Cobra 427</h3>
+      <p>Legendary American sports car known for extreme power.</p>
+      <p><strong>Engine:</strong> V8 7.0L | <strong>Top Speed:</strong> 266 km/h | <strong>Country:</strong> USA</p>
+    </div>
+  </div>
+
+  <!-- Car 10 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6"><img src="newimages/mercedesgullwing.jpg" alt="1954 Mercedes-Benz 300SL Gullwing" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6">
+      <h3>1954 Mercedes-Benz 300SL Gullwing</h3>
+      <p>Famous for its iconic gullwing doors.</p>
+      <p><strong>Engine:</strong> 3.0L Inline-6 | <strong>Top Speed:</strong> 250 km/h | <strong>Country:</strong> Germany</p>
+    </div>
+  </div>
+
+  <!-- Car 11 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6 order-md-2"><img src="newimages/lambocountach.webp" alt="1974 Lamborghini Countach" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6 order-md-1">
+      <h3>1974 Lamborghini Countach</h3>
+      <p>Futuristic supercar that changed automotive design.</p>
+      <p><strong>Engine:</strong> V12 4.0L | <strong>Top Speed:</strong> 300 km/h | <strong>Country:</strong> Italy</p>
+    </div>
+  </div>
+
+  <!-- Car 12 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6"><img src="newimages/rx7.jpg" alt="1993 Mazda RX-7 FD" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6">
+      <h3>1993 Mazda RX-7 FD</h3>
+      <p>Legendary rotary engine sports car.</p>
+      <p><strong>Engine:</strong> Twin Turbo Rotary | <strong>Top Speed:</strong> 250 km/h | <strong>Country:</strong> Japan</p>
+    </div>
+  </div>
+
+  <!-- Car 13 -->
+  <div class="row align-items-center my-4 car-row">
+    <div class="col-md-6 order-md-2"><img src="newimages/supramk4.jpg" alt="1993 Toyota Supra MK4" class="img-fluid rounded shadow"></div>
+    <div class="col-md-6 order-md-1">
+      <h3>1993 Toyota Supra MK4</h3>
+      <p>Iconic Japanese performance car.</p>
+      <p><strong>Engine:</strong> 3.0L Twin Turbo | <strong>Top Speed:</strong> 250 km/h | <strong>Country:</strong> Japan</p>
+    </div>
+  </div>
+
+<!-- Car 14 - Ferrari Testarossa -->
+<div class="row align-items-center my-4 car-row">
+  <div class="col-md-6"><img src="newimages/ferraritestarossa.webp" alt="1985 Ferrari Testarossa" class="img-fluid rounded shadow"></div>
+  <div class="col-md-6">
+    <h3>1985 Ferrari Testarossa</h3>
+    <p>Iconic Ferrari supercar with signature side strakes and flat-12 engine.</p>
+    <p><strong>Engine:</strong> Flat-12 4.9L | <strong>Top Speed:</strong> 290 km/h | <strong>Country:</strong> Italy</p>
+  </div>
+</div>
+
+</section>
+
+<section id="carTrivia" class="cars-section container my-5">
+  <h2 class="section-title">Did You Know?</h2>
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Classic Cars History</h5>
+          <p>The first “classic” cars date back to the 1910s–1930s and were originally luxury vehicles for the wealthy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Restoration Facts</h5>
+          <p>Restoring a classic car can take thousands of hours and often involves sourcing rare, original parts from around the world.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Record Values</h5>
+          <p>Some classic cars, like the Ferrari 250 GTO, have sold for over $70 million at auctions, making them some of the most expensive cars ever.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Collector Events</h5>
+          <p>Classic car shows and rallies are held worldwide, attracting enthusiasts, investors, and families alike to celebrate automotive heritage.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Design Innovations</h5>
+          <p>Many modern car features—like aerodynamic shapes, disc brakes, and turbocharging—were first experimented with in classic cars.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="car-card trivia-card">
+        <div class="car-card-body">
+          <h5>Pop Culture Icons</h5>
+          <p>Classic cars often become cultural icons, appearing in movies, TV shows, and music videos, shaping society’s love for automobiles.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer id="contact">
+<p>&copy; 2026 RetroRides. All rights reserved.</p>
+<div class="social-icons">
+<a href="mailto:yourmail@gmail.com"><i class="fas fa-envelope"></i></a>
+<a href="tel:+639123456789"><i class="fas fa-phone"></i></a>
+<a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+<a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+</div>
+</footer>
+
+<!-- Modal -->
+<div class="modal fade" id="carModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="modalCarTitle">Car Name</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<img id="modalCarImage" class="modal-img" src="" alt="Car Image">
+<p id="modalCarDesc"></p>
+<p id="modalCarSpecs" style="font-weight:bold;"></p>
+</div>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Modal content update
+var carModal = document.getElementById('carModal');
+carModal.addEventListener('show.bs.modal', function (event) {
+    var target = event.relatedTarget;
+    var title = target.getAttribute('data-name');
+    var desc = target.getAttribute('data-desc');
+    var img = target.getAttribute('data-img');
+    var specs = target.getAttribute('data-specs');
+
+    document.getElementById('modalCarTitle').innerText = title;
+    document.getElementById('modalCarDesc').innerText = desc;
+    document.getElementById('modalCarImage').src = img;
+    document.getElementById('modalCarSpecs').innerText = specs;
+});
+
+// Auto carousel sliding
+var carCarousel = document.querySelector('#carCarousel');
+var carousel = new bootstrap.Carousel(carCarousel, { interval: 3000, ride: 'carousel' });
+</script>
+</body>
+</html>
